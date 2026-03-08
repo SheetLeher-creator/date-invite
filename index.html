@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Surprise ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#efe1ff);
+overflow:hidden;
+color:#333;
+}
+
+.section{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+opacity:0;
+pointer-events:none;
+transition:0.7s;
+padding:20px;
+}
+
+.section.active{
+opacity:1;
+pointer-events:auto;
+}
+
+h1{
+font-family:'Playfair Display',serif;
+color:#ff3b7c;
+font-size:2em;
+}
+
+button{
+padding:14px 28px;
+border:none;
+border-radius:30px;
+font-size:16px;
+margin:10px;
+cursor:pointer;
+background:#ff4d88;
+color:white;
+transition:0.25s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.no{
+background:#666;
+position:relative;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 12px 30px rgba(0,0,0,0.2);
+max-width:420px;
+width:90%;
+}
+
+.choice{
+background:#ffe9f3;
+color:#333;
+}
+
+img.place{
+width:100%;
+border-radius:15px;
+margin-top:10px;
+}
+
+/* floating hearts */
+
+.heart{
+position:absolute;
+bottom:-10px;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+opacity:0;
+}
+
+50%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-110vh);
+opacity:0;
+}
+
+}
+
+/* mute button */
+
+#mute{
+position:fixed;
+top:15px;
+right:15px;
+font-size:20px;
+cursor:pointer;
+background:white;
+padding:8px 12px;
+border-radius:20px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="mute">🔊</div>
+
+<audio id="music" loop autoplay>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8e1a6d7e0.mp3?filename=romantic-background-112191.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+
+<div class="section active" id="s1">
+
+<div class="card">
+
+<h1>Hey Anam Cara ❤️</h1>
+
+<p>I made something special for you.</p>
+
+<button onclick="goToStep(2)">Start Surprise 💌</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="section" id="s2">
+
+<div class="card">
+
+<h1>Will you go out with me this weekend? 💕</h1>
+
+<button onclick="acceptDate()">Yes 😍</button>
+
+<button class="no" id="noBtn">No 😅</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div class="section" id="s3">
+
+<div class="card">
+
+<h1>Please go with me 🥺</h1>
+
+<p>I promise good food and great company.</p>
+
+<button onclick="acceptDate()">Okay Fine 😄</button>
+
+<button onclick="goToStep(4)">Still No 🙈</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div class="section" id="s4">
+
+<div class="card">
+
+<h1>Choose our place 🍽️</h1>
+
+<button class="choice" onclick="choosePlace('Libertario')">
+Libertario
+</button>
+
+<button class="choice" onclick="choosePlace('Mira’s')">
+Mira's
+</button>
+
+</div>
+
+</div>
+
+<!-- PAGE 5 -->
+
+<div class="section" id="s5">
+
+<div class="card">
+
+<h1>Your date style? ✨</h1>
+
+<button onclick="chooseOutfit('Dress Up 👗')">Dress Up 👗</button>
+<button onclick="chooseOutfit('Casual Chic 😎')">Casual Chic 😎</button>
+<button onclick="chooseOutfit('Surprise Me 😉')">Surprise Me 😉</button>
+
+</div>
+
+</div>
+
+<!-- FINAL -->
+
+<div class="section" id="s6">
+
+<div class="card">
+
+<h1>It's a Date 🎉</h1>
+
+<p id="summary"></p>
+
+<p>Can't wait to see you ❤️</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* navigation */
+
+function goToStep(step){
+
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"))
+
+document.getElementById("s"+step).classList.add("active")
+
+localStorage.setItem("step",step)
+
+}
+
+/* confetti */
+
+function fireConfetti(){
+
+confetti({
+particleCount:120,
+spread:70,
+origin:{y:0.6}
+})
+
+}
+
+/* yes response */
+
+function acceptDate(){
+
+fireConfetti()
+
+goToStep(4)
+
+}
+
+/* choose place */
+
+let chosenPlace=""
+
+function choosePlace(place){
+
+chosenPlace=place
+
+fireConfetti()
+
+goToStep(5)
+
+}
+
+/* outfit */
+
+function chooseOutfit(outfit){
+
+document.getElementById("summary").innerHTML=
+`Our plan: <b>${chosenPlace}</b> date with <b>${outfit}</b> style ❤️`
+
+fireConfetti()
+
+goToStep(6)
+
+}
+
+/* running NO button */
+
+const noBtn=document.getElementById("noBtn")
+
+noBtn.addEventListener("mouseover",()=>{
+
+const x=Math.random()*200-100
+const y=Math.random()*200-100
+
+noBtn.style.transform=`translate(${x}px,${y}px)`
+
+})
+
+noBtn.addEventListener("click",()=>{
+
+goToStep(3)
+
+})
+
+/* floating hearts */
+
+setInterval(()=>{
+
+const heart=document.createElement("div")
+
+heart.className="heart"
+
+heart.innerHTML="💖"
+
+heart.style.left=Math.random()*100+"vw"
+
+heart.style.fontSize=(15+Math.random()*25)+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>heart.remove(),6000)
+
+},500)
+
+/* music toggle */
+
+const music=document.getElementById("music")
+const mute=document.getElementById("mute")
+
+mute.onclick=()=>{
+
+if(music.paused){
+
+music.play()
+mute.innerText="🔊"
+
+}else{
+
+music.pause()
+mute.innerText="🔇"
+
+}
+
+}
+
+/* restore progress */
+
+const saved = localStorage.getItem("step")
+
+if(saved && saved < 6){
+show(saved)
+}
+
+</script>
+
+</body>
+</html>
